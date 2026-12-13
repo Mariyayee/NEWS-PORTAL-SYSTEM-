@@ -1,0 +1,83 @@
+import java.awt.*;
+import java.awt.event.*;
+public class NewsPortalSystem extends Frame implements ActionListener {
+// Components
+Label titleLabel, newsLabel;
+List newsList;
+TextArea newsDetailArea;
+Button exitButton;
+// Sample News Data
+String[] newsItems = {
+"Global Warming Effects",
+"Stock Market Crashes",
+"New Technologies in Healthcare",
+"International Trade Policies",
+"Space Exploration Update",
+11
+};
+String[] newsDetails = {
+"Global warming is causing unprecedented climate changes around the
+world...",
+"The stock market has experienced a major crash due to recent economic
+instability...",
+"Healthcare industry has seen significant growth in the development of new
+technologies...",
+"New international trade policies are being discussed by the World Trade
+Organization...",
+"NASA has announced new plans for space exploration missions in the
+coming decade..."
+};
+public NewsPortalSystem() {
+// Frame settings
+setTitle("News Portal System");
+setSize(600, 400);
+setLayout(null);
+setVisible(true);
+12
+// Title Label
+titleLabel = new Label("News Portal");
+titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+titleLabel.setBounds(230, 40, 200, 30);
+add(titleLabel);
+// News List Label
+newsLabel = new Label("Select News:");
+newsLabel.setBounds(50, 100, 100, 20);
+add(newsLabel);
+// News List
+newsList = new List();
+for (String news : newsItems) {
+newsList.add(news);
+}
+newsList.setBounds(50, 130, 200, 150);
+add(newsList);
+13
+// News Detail Area
+newsDetailArea = new TextArea();
+newsDetailArea.setBounds(280, 130, 270, 150);
+newsDetailArea.setEditable(false);
+add(newsDetailArea);
+// Exit Button
+exitButton = new Button("Exit");
+exitButton.setBounds(250, 300, 100, 30);
+add(exitButton);
+// Action listeners
+newsList.addActionListener(this);
+exitButton.addActionListener(this);
+}
+@Override
+public void actionPerformed(ActionEvent e) {
+if (e.getSource() == newsList) {
+// Display the selected news details
+14
+int index = newsList.getSelectedIndex();
+if (index >= 0) {
+newsDetailArea.setText(newsDetails[index]);
+}
+} else if (e.getSource() == exitButton) {
+// Close the application
+System.exit(0);
+}
+}
+public static void main(String[] args) {
+new NewsPortalSystem();
+}}
